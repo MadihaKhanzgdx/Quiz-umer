@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Quiz App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="nameModal" class="modal">
+  <div class="modal-content">
+    <h2>Welcome to the Quiz 🎯</h2>
+    <p>Please enter your name to begin:</p>
+    <input type="text" id="usernameInput" placeholder="Enter your name" />
+    <button id="startQuizBtn">Start Quiz</button>
+  </div>
+</div>
+  <div class="app-bg">
+    <div class="container">
+      <header class="brand">
+        <h1>Quiz Application</h1>
+        <p class="subtitle">Good Luck</p>
+      </header>
+      <div id="timer" style="text-align:center; font-size:20px; font-weight:bold; margin-bottom:10px; color:#ff4444;"></div>
+
+      <main id="quizCard" class="card" aria-live="polite">
+        <div class="meta">
+          <div class="qcount"><span id="current">1</span>/<span id="total">10</span></div>
+        </div>
+
+        <div id="quiz">
+          <p id="question" class="question">Question will appear here</p>
+
+          <div id="options" class="options" role="list">
+            <button class="opt btn" data-index="0" onclick="selectOption(0)" aria-pressed="false">Option 1</button>
+            <button class="opt btn" data-index="1" onclick="selectOption(1)" aria-pressed="false">Option 2</button>
+            <button class="opt btn" data-index="2" onclick="selectOption(2)" aria-pressed="false">Option 3</button>
+            <button class="opt btn" data-index="3" onclick="selectOption(3)" aria-pressed="false">Option 4</button>
+          </div>
+
+          <div class="controls">
+            <button id="prevBtn" class="btn small" onclick="prevQuestion()" disabled>Previous</button>
+            <button id="nextBtn" class="btn small" onclick="nextQuestion()" disabled>Next</button>
+          </div>
+        </div>
+
+        <div id="result" class="result hidden" aria-hidden="true"></div>
+      </main>
+
+      <footer class="credit">Made with ❤ by Umer</footer>
+    </div>
+  </div>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>

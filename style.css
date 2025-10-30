@@ -1,0 +1,226 @@
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg-color:#060617;
+  --card-glass: rgba(255,255,255,0.04);
+  --accent: #7c3aed;
+  --muted:#cfcbd6;
+  --button-bg: rgb(223,172,78);
+  --white: #eef2ff;
+}
+
+html,body{height:100%}
+body{
+  font-family: 'Poppins', system-ui, Arial, sans-serif;
+  background: linear-gradient(rgba(6,6,23,0.6), rgba(6,6,23,0.6)),
+              url("https://4kwallpapers.com/images/wallpapers/zenitsu-agatsuma-3840x2160-19143.jpg");
+  background-size: cover; 
+  background-position: center;
+  color:var(--white);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  min-height:100vh;
+  padding:2rem;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+
+.container{
+  width:100%;
+  max-width:760px;
+  margin:auto;
+  text-align:center;
+}
+
+
+.brand h1{
+  font-size:1.8rem;
+  letter-spacing:0.6px;
+}
+.brand .subtitle{
+  color:var(--muted);
+  margin-top:6px;
+  font-size:0.95rem;
+}
+
+.card{
+  margin-top:1rem;
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+  border: 1px solid rgba(255,255,255,0.06);
+  backdrop-filter: blur(6px) saturate(120%);
+  border-radius:14px;
+  padding:20px;
+  box-shadow: 0 10px 30px rgba(2,6,23,0.6);
+}
+
+
+.meta{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:8px;
+}
+.qcount{
+  background: rgba(255,255,255,0.03);
+  padding:6px 10px;
+  border-radius:999px;
+  font-weight:600;
+  color:var(--muted);
+}
+
+
+.question{
+  font-size:1.2rem;
+  font-weight:700;
+  margin:14px 0;
+  min-height:48px;
+}
+
+.options{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  margin-top:6px;
+}
+.btn{
+  padding:12px 14px;
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,0.08);
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  color:var(--white);
+  cursor:pointer;
+  font-weight:700;
+  text-align:left;
+  transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+}
+.btn:active{transform:scale(.997);}
+.btn.small{padding:8px 12px;font-size:0.95rem;border-radius:8px}
+.btn:disabled{opacity:0.5;cursor:not-allowed}
+
+
+.opt.selected{
+  box-shadow: 0 6px 20px rgba(124,58,237,0.16);
+  border:1px solid rgba(124,58,237,0.9);
+  background: linear-gradient(90deg, rgba(124,58,237,0.18), rgba(91,33,182,0.12));
+}
+
+
+.controls{
+  display:flex;
+  gap:10px;
+  justify-content:center;
+  margin-top:14px;
+}
+
+
+.result{
+  margin-top:14px;
+  font-size:1.05rem;
+  padding:14px;
+}
+.result .score{
+  font-size:1.6rem;
+  font-weight:800;
+  margin-top:8px;
+  color:var(--accent);
+}
+.result .details{margin-top:6px;color:var(--muted)}
+
+
+.credit{margin-top:12px;color:rgba(255,255,255,0.7);font-size:0.9rem}
+
+
+.hidden{display:none}
+
+
+@media (max-width:900px){
+  .container{padding:0 16px;}
+  .question{font-size:1.08rem}
+}
+@media (max-width:480px){
+  body{padding:12px;}
+  .card{padding:14px}
+  .question{font-size:1rem}
+  .btn{padding:10px;font-size:0.95rem}
+  .brand h1{font-size:1.2rem}
+}
+
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(20, 20, 20, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.modal-content {
+  background: #fff;
+  border-radius: 16px;
+  padding: 30px 40px;
+  text-align: center;
+  width: 90%;
+  max-width: 400px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+  animation: popIn 0.4s ease-out;
+}
+
+.modal-content h2 {
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.modal-content p {
+  font-size: 16px;
+  color: #555;
+  margin-bottom: 20px;
+}
+
+.modal-content input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 2px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+  margin-bottom: 20px;
+  transition: 0.2s;
+}
+
+.modal-content input:focus {
+  border-color: #007bff;
+  outline: none;
+  box-shadow: 0 0 5px #007bff60;
+}
+
+.modal-content button {
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.modal-content button:hover {
+  background: #0056d1;
+  transform: scale(1.05);
+}
+
+/* Small entry animation */
+@keyframes popIn {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
